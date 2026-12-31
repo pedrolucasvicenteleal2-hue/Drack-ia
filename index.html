@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Darck IA — Ganhe dinheiro com IA fazendo trabalho de verdade</title>
+  <style>
+    :root {
+      --bg: #0a0a0f;
+      --bg-card: #13131d;
+      --bg-elevated: #1b1b29;
+      --border: #2a2a40;
+      --purple: #7c3aed;
+      --purple-light: #a78bfa;
+      --purple-glow: rgba(124, 58, 237, 0.35);
+      --green: #16a34a;
+      --green-hover: #15803d;
+      --text: #f3f4f6;
+      --muted: #9ca3af;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(10, 10, 15, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+
+    .brand {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand span {
+      color: var(--purple-light);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 700;
+      border-radius: 12px;
+      padding: 14px 24px;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease;
+      font-size: 1rem;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--purple), #9333ea);
+      color: #fff;
+      box-shadow: 0 10px 28px var(--purple-glow);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #6d28d9, #7e22ce);
+      box-shadow: 0 12px 32px rgba(124, 58, 237, 0.5);
+    }
+
+    .btn-secondary {
+      background: var(--bg-elevated);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      background: #232336;
+    }
+
+    .btn-whatsapp {
+      background: var(--green);
+      color: #fff;
+      width: 100%;
+    }
+
+    .btn-whatsapp:hover {
+      background: var(--green-hover);
+    }
+
+    .btn-sm {
+      padding: 10px 18px;
+      font-size: 0.9rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 64px;
+      background: radial-gradient(circle at 75% 20%, rgba(124, 58, 237, 0.22), transparent 52%),
+                  radial-gradient(circle at 10% 80%, rgba(147, 51, 234, 0.12), transparent 45%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(124, 58, 237, 0.16);
+      border: 1px solid rgba(167, 139, 250, 0.35);
+      color: var(--purple-light);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      color: var(--purple-light);
+    }
+
+    .hero-desc {
+      color: #d1d5db;
+      font-size: 1.05rem;
+      margin-bottom: 18px;
+      max-width: 600px;
+    }
+
+    .hero-explain {
+      background: rgba(19, 19, 29, 0.92);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--purple);
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 22px;
+      font-size: 0.96rem;
+      color: #e5e7eb;
+    }
+
+    .badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #e5e7eb;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 10px;
+    }
+
+    .price-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .price-box {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .price-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .price-value {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.1;
+    }
+
+    /* 3D E-book Cover */
+    .cover-wrap {
+      display: flex;
+      justify-content: center;
+      perspective: 1000px;
+    }
+
+    .ebook-cover {
+      width: 280px;
+      height: 390px;
+      border-radius: 12px 18px 18px 12px;
+      background: linear-gradient(155deg, #a78bfa 0%, #7c3aed 42%, #2e1065 100%);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: -14px 18px 40px rgba(0, 0, 0, 0.7), 0 0 50px rgba(124, 58, 237, 0.35);
+      border-left: 10px solid #1e0a3c;
+      transform: rotateY(-12deg) rotateX(4deg);
+      transition: transform 0.3s ease;
+    }
+
+    .ebook-cover:hover {
+      transform: rotateY(-4deg) rotateX(2deg) translateY(-4px);
+    }
+
+    .cover-top {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #140826;
+    }
+
+    .cover-title {
+      font-size: 3rem;
+      font-weight: 900;
+      line-height: 0.95;
+      color: #0b0614;
+      letter-spacing: -0.04em;
+    }
+
+    .cover-sub {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #f3e8ff;
+      margin-top: 12px;
+    }
+
+    .cover-footer {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #ddd6fe;
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
+      padding-top: 12px;
+    }
+
+    /* Sections */
+    section {
+      padding: 64px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 40px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.6rem, 3vw, 2.2rem);
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+    }
+
+    /* Steps */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .step-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+
+    .step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(124, 58, 237, 0.2);
+      color: var(--purple-light);
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .step-card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+    }
+
+    .step-card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Comparison */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+
+    .card-highlight {
+      border-color: var(--purple);
+      box-shadow: 0 0 32px rgba(124, 58, 237, 0.14);
+    }
+
+    .prompt-box {
+      background: #0d0d14;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.92rem;
+      color: #d1d5db;
+      margin: 12px 0;
+    }
+
+    .result-box {
+      background: rgba(124, 58, 237, 0.08);
+      border-left: 3px solid var(--purple-light);
+      padding: 12px 14px;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.92rem;
+      color: #f3f4f6;
+      margin-top: 12px;
+    }
+
+    /* 5 Paths */
+    .paths-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .path-num {
+      color: var(--purple-light);
+      font-weight: 800;
+      font-size: 0.85rem;
+      margin-bottom: 6px;
+    }
+
+    /* For Who */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .list {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .list li {
+      font-size: 0.95rem;
+      color: #e5e7eb;
+    }
+
+    /* Final CTA */
+    .cta-card {
+      max-width: 680px;
+      margin: 0 auto;
+      text-align: center;
+      background: linear-gradient(180deg, #171329, #101018);
+      border: 1px solid var(--purple);
+      border-radius: 22px;
+      padding: 40px 28px;
+      box-shadow: 0 0 60px rgba(124, 58, 237, 0.22);
+    }
+
+    .cta-price {
+      font-size: 2.6rem;
+      font-weight: 900;
+      margin: 14px 0 6px;
+    }
+
+    .cta-list {
+      list-style: none;
+      display: inline-grid;
+      gap: 8px;
+      text-align: left;
+      margin: 18px 0 26px;
+      color: #e5e7eb;
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 760px;
+      margin: 0 auto;
+      display: grid;
+      gap: 12px;
+    }
+
+    details {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+    }
+
+    summary {
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    details p {
+      color: var(--muted);
+      margin-top: 10px;
+      font-size: 0.95rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .footer-link-btn {
+      background: transparent;
+      border: none;
+      color: var(--purple-light);
+      cursor: pointer;
+      font-size: 0.88rem;
+      text-decoration: underline;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 5, 10, 0.84);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 480px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--purple);
+      border-radius: 20px;
+      padding: 26px;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .pix-box {
+      background: #0d0d14;
+      border: 1px dashed var(--purple-light);
+      border-radius: 14px;
+      padding: 14px;
+      margin: 16px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pix-key {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #fff;
+      word-break: break-all;
+    }
+
+    .modal-steps {
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+      padding-left: 18px;
+    }
+
+    .modal-steps li {
+      margin-bottom: 4px;
+    }
+
+    .success-badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(22, 163, 74, 0.2);
+      color: #4ade80;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .privacy-text h4 {
+      margin-top: 14px;
+      margin-bottom: 4px;
+      color: var(--purple-light);
+      font-size: 0.96rem;
+    }
+
+    .privacy-text p {
+      font-size: 0.9rem;
+      color: #d1d5db;
+    }
+
+    /* Cookie Banner */
+    .cookie-banner {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 780px;
+      background: rgba(19, 19, 29, 0.96);
+      border: 1px solid var(--purple);
+      border-radius: 16px;
+      padding: 16px 20px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      z-index: 90;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(10px);
+    }
+
+    .cookie-banner.show {
+      display: flex;
+    }
+
+    .cookie-banner p {
+      font-size: 0.88rem;
+      color: #e5e7eb;
+    }
+
+    .cookie-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid,
+      .compare-grid,
+      .two-col {
+        grid-template-columns: 1fr;
+      }
+      .steps-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .paths-grid {
+        grid-template-columns: 1fr;
+      }
+      .cover-wrap {
+        margin-top: 12px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .cookie-banner {
+        flex-direction: column;
+        align-items: stretch;
+        text-align: left;
+      }
+      .cookie-actions {
+        justify-content: flex-end;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .steps-grid {
+        grid-template-columns: 1fr;
+      }
+      .hero {
+        padding-top: 36px;
+      }
+      .price-cta-row {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .price-cta-row .btn {
+        width: 100%;
+      }
+      .pix-box {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">Darck <span>IA</span></div>
+      <button class="btn btn-primary btn-sm" onclick="openModal()">Comprar via Pix</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">E-book digital • 47 páginas em PDF</div>
+          <h1>Ganhe dinheiro com IA fazendo <span>trabalho de verdade</span></h1>
+          <p class="hero-desc">
+            O <strong>Darck IA</strong> é um guia prático e direto ao ponto com cinco trabalhos reais que você pode vender usando inteligência artificial — mesmo começando do zero, só com celular ou computador simples.
+          </p>
+          <div class="hero-explain">
+            <strong>Como funciona o e-book:</strong> o livro não vende fórmula mágica nem promessa falsa. Você aprende a montar pedidos completos (que geram respostas profissionais em vez de textos genéricos), escolhe um dos cinco caminhos prontos, aprende a calcular exatamente quanto cobrar pelo seu serviço e segue um plano prático de 30 dias para conquistar seus primeiros clientes.
+          </div>
+          <div class="badges-row">
+            <span class="badge">47 páginas em PDF</span>
+            <span class="badge">20 pedidos prontos</span>
+            <span class="badge">Entrega imediata via WhatsApp</span>
+          </div>
+          <div class="price-cta-row">
+            <div class="price-box">
+              <span class="price-label">Pagamento único</span>
+              <span class="price-value" id="hero-price">R$ 39,90</span>
+            </div>
+            <button class="btn btn-primary" onclick="openModal()">Comprar via Pix agora</button>
+            <a href="#como-funciona" class="btn btn-secondary">Ver como funciona</a>
+          </div>
+        </div>
+        <div class="cover-wrap">
+          <div class="ebook-cover">
+            <div class="cover-top">Guia Prático • 47 Páginas</div>
+            <div>
+              <div class="cover-title">DARCK<br>IA</div>
+              <div class="cover-sub">5 caminhos reais para gerar renda com inteligência artificial</div>
+            </div>
+            <div class="cover-footer">Inclui 20 pedidos prontos + Plano de 30 dias</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMO FUNCIONA A COMPRA -->
+    <section id="como-funciona">
+      <div class="container">
+        <div class="section-head">
+          <h2>Como funciona a compra e entrega</h2>
+          <p>Processo simples, direto e sem burocracia pelo Pix e WhatsApp.</p>
+        </div>
+        <div class="steps-grid">
+          <div class="step-card">
+            <div class="step-num">1</div>
+            <h3>Copie a chave Pix</h3>
+            <p>Clique em <strong>Comprar via Pix</strong> e copie a chave aleatória com um toque.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">2</div>
+            <h3>Faça o pagamento</h3>
+            <p>Abra o app do seu banco, cole a chave e transfira o valor de <strong id="step-price">R$ 39,90</strong>.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">3</div>
+            <h3>Envie o comprovante</h3>
+            <p>Clique em <strong>Já fiz o pagamento</strong> e mande o comprovante no WhatsApp.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">4</div>
+            <h3>Receba seu e-book</h3>
+            <p>Assim que confirmar o Pix, eu te envio o PDF completo na hora pelo WhatsApp.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARAÇÃO -->
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <h2>A mesma ferramenta, dois resultados</h2>
+          <p>Quem só pede “faça uma legenda” recebe o que todo mundo recebe. O livro ensina a montar pedidos com contexto e regras claras.</p>
+        </div>
+        <div class="compare-grid">
+          <div class="card">
+            <h3>Pedido comum</h3>
+            <div class="prompt-box">Faça uma legenda para uma hamburgueria.</div>
+            <div class="result-box">“Venha saborear o melhor hambúrguer da cidade!”</div>
+          </div>
+          <div class="card card-highlight">
+            <h3>Pedido do livro</h3>
+            <div class="prompt-box" id="sample-prompt">Você escreve legendas para pequenos restaurantes de bairro. Contexto: hamburgueria familiar em Contagem, aberta de quinta a domingo, das 18h às 23h. O pão é feito na casa. Tarefa: escreva 3 legendas para divulgar o pão feito na casa. Regras: até 40 palavras cada, tom de vizinho conversando, sem emojis e termine com convite para pedir pelo WhatsApp.</div>
+            <button class="btn btn-secondary btn-sm" id="copy-prompt-btn" onclick="copySamplePrompt()">Copiar pedido</button>
+            <div class="result-box">“Quem passa na rua às cinco da tarde já sabe: tem pão no forno. Às seis ele vira hambúrguer. Chama no WhatsApp e separa o seu.”</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 CAMINHOS -->
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <h2>Cinco caminhos. Você escolhe um.</h2>
+          <p>Cada capítulo mostra o que vender, quem precisa, como fazer e quais pedidos usar.</p>
+        </div>
+        <div class="paths-grid">
+          <div class="card">
+            <div class="path-num">01</div>
+            <h3>Textos para negócios locais</h3>
+            <p style="color:var(--muted); margin-top:6px;">Cardápios, perfil no Google, mensagens de WhatsApp e respostas a avaliações.</p>
+          </div>
+          <div class="card">
+            <div class="path-num">02</div>
+            <h3>Posts para redes sociais</h3>
+            <p style="color:var(--muted); margin-top:6px;">Um mês de posts com arte e legenda, planejado em um dia de trabalho.</p>
+          </div>
+          <div class="card">
+            <div class="path-num">03</div>
+            <h3>Canal dark</h3>
+            <p style="color:var(--muted); margin-top:6px;">Vídeos sem aparecer, com pesquisa própria e atenção às regras das plataformas.</p>
+          </div>
+          <div class="card">
+            <div class="path-num">04</div>
+            <h3>Produtos digitais</h3>
+            <p style="color:var(--muted); margin-top:6px;">Guias, planilhas e modelos, com teste para validar antes de criar.</p>
+          </div>
+          <div class="card">
+            <div class="path-num">05</div>
+            <h3>Atendimento no WhatsApp</h3>
+            <p style="color:var(--muted); margin-top:6px;">Respostas rápidas organizadas para quem responde às mesmas perguntas todo dia.</p>
+          </div>
+          <div class="card card-highlight">
+            <div class="path-num">+ BÔNUS NO LIVRO</div>
+            <h3>Plano de 30 dias &amp; preço</h3>
+            <p style="color:var(--muted); margin-top:6px;">A conta para saber quanto cobrar, mensagens para o primeiro cliente e 20 pedidos prontos.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARA QUEM É -->
+    <section>
+      <div class="container two-col">
+        <div class="card">
+          <h3>É para você se</h3>
+          <ul class="list">
+            <li>✅ Quer uma renda extra e tem celular ou computador simples.</li>
+            <li>✅ Já mexeu no ChatGPT, mas não sabe o que vender com ele.</li>
+            <li>✅ Topa conversar com clientes e entregar o combinado.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Não é para você se</h3>
+          <ul class="list">
+            <li>❌ Procura dinheiro automático, sem trabalhar.</li>
+            <li>❌ Quer promessa de ganho fixo. O livro não faz nenhuma.</li>
+            <li>❌ Já vive de prestar serviços com IA (conteúdo para iniciantes).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section>
+      <div class="container">
+        <div class="cta-card">
+          <h2>Escolha um caminho e comece hoje</h2>
+          <div class="cta-price" id="cta-price">R$ 39,90</div>
+          <p style="color: var(--muted);">Pagamento único via Pix • Entrega direta no WhatsApp</p>
+          <ul class="cta-list">
+            <li>• E-book Darck IA em PDF (47 páginas)</li>
+            <li>• 20 pedidos prontos para copiar</li>
+            <li>• Plano de 30 dias passo a passo</li>
+            <li>• 7 dias de garantia</li>
+          </ul>
+          <br />
+          <button class="btn btn-primary" style="width:100%; max-width:340px;" onclick="openModal()">Comprar via Pix agora</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section>
+      <div class="container">
+        <div class="section-head">
+          <h2>Dúvidas comuns</h2>
+        </div>
+        <div class="faq-list">
+          <details>
+            <summary>Preciso entender de tecnologia?</summary>
+            <p>Não. Se você manda mensagem no WhatsApp e usa a internet, consegue acompanhar. O livro começa pelo básico.</p>
+          </details>
+          <details>
+            <summary>Preciso pagar alguma ferramenta?</summary>
+            <p>Dá para começar pelas versões gratuitas, que têm limite de uso. O livro explica quando faz sentido pagar.</p>
+          </details>
+          <details>
+            <summary>Como recebo o e-book após o Pix?</summary>
+            <p>Depois de fazer o Pix, clique em “Já fiz o pagamento” e envie o comprovante no WhatsApp que vai aparecer na tela. O envio do PDF é feito por lá.</p>
+          </details>
+          <details>
+            <summary>E se eu não gostar?</summary>
+            <p>Você tem 7 dias a partir da compra para pedir o reembolso diretamente pelo WhatsApp.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>Darck IA</strong> — Conteúdo educativo, sem garantia de ganhos.</p>
+      <p style="margin-top:6px;">WhatsApp de suporte: <span id="footer-wa">(22) 99708-3326</span></p>
+      <div class="footer-links">
+        <button class="footer-link-btn" onclick="openPrivacyModal()">Política de Privacidade</button>
+        <button class="footer-link-btn" onclick="openCookieSettings()">Preferências de Cookies</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL PIX -->
+  <div class="modal-backdrop" id="pix-modal" onclick="handleBackdropClick(event, 'pix-modal')">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()" aria-label="Fechar">&times;</button>
+
+      <!-- ETAPA 1 -->
+      <div id="modal-step-1">
+        <h3>Finalizar compra via Pix</h3>
+        <p style="color:var(--muted); font-size:0.92rem; margin-top:4px;">
+          Valor: <strong style="color:#fff;" id="modal-price">R$ 39,90</strong> • Chave tipo <strong>Chave Aleatória</strong>
+        </p>
+
+        <div class="pix-box">
+          <span class="pix-key" id="pix-key-text">0bfab267-b27c-433e-9e80-c2e035ca25c2</span>
+          <button class="btn btn-primary btn-sm" id="copy-pix-btn" onclick="copyPix()" style="flex-shrink:0;">Copiar Pix</button>
+        </div>
+
+        <ol class="modal-steps">
+          <li>Copie a chave Pix aleatória acima.</li>
+          <li>Faça o pagamento de <strong>R$ 39,90</strong> no app do seu banco.</li>
+          <li>Clique no botão abaixo para enviar o comprovante no WhatsApp.</li>
+        </ol>
+
+        <button class="btn btn-secondary" style="width:100%;" onclick="goToStep2()">Já fiz o pagamento</button>
+      </div>
+
+      <!-- ETAPA 2 -->
+      <div id="modal-step-2" style="display:none;">
+        <div class="success-badge">Último passo</div>
+        <h3>Envie seu comprovante</h3>
+        <p style="color:var(--muted); font-size:0.94rem; margin:10px 0 18px;">
+          Clique no botão abaixo para abrir o WhatsApp com a mensagem pronta e me enviar o comprovante do Pix. Assim que eu confirmar, te mando o e-book <strong>Darck IA</strong> na hora!
+        </p>
+        <button class="btn btn-whatsapp" onclick="openWhatsApp()">Enviar comprovante no WhatsApp</button>
+        <button class="btn btn-secondary btn-sm" style="width:100%; margin-top:10px;" onclick="goToStep1()">Voltar para a chave Pix</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL POLÍTICA DE PRIVACIDADE -->
+  <div class="modal-backdrop" id="privacy-modal" onclick="handleBackdropClick(event, 'privacy-modal')">
+    <div class="modal">
+      <button class="modal-close" onclick="closePrivacyModal()" aria-label="Fechar">&times;</button>
+      <h3>Política de Privacidade</h3>
+      <div class="privacy-text">
+        <p style="color:var(--muted); font-size:0.84rem; margin-top:4px;">Última atualização: dezembro de 2026</p>
+        <h4>1. Coleta de Dados</h4>
+        <p>Este site não coleta dados bancários, senhas ou informações de cartão. A comunicação para entrega do e-book ocorre diretamente pelo WhatsApp informado pelo próprio usuário após o pagamento via Pix.</p>
+        <h4>2. Uso das Informações</h4>
+        <p>Eventuais informações compartilhadas voluntariamente no atendimento (como nome e comprovante de pagamento) são utilizadas exclusivamente para confirmar o pedido, liberar o acesso ao arquivo PDF e prestar suporte.</p>
+        <h4>3. Cookies e Armazenamento Local</h4>
+        <p>Utilizamos cookies essenciais (armazenamento local do navegador) apenas para salvar sua preferência no aviso de cookies e melhorar a experiência de navegação.</p>
+        <h4>4. Direitos do Usuário (LGPD)</h4>
+        <p>Você pode solicitar a exclusão do seu histórico de atendimento ou tirar dúvidas sobre privacidade a qualquer momento pelo WhatsApp <strong>(22) 99708-3326</strong>.</p>
+      </div>
+      <button class="btn btn-primary btn-sm" style="width:100%; margin-top:20px;" onclick="closePrivacyModal()">Entendi</button>
+    </div>
+  </div>
+
+  <!-- BANNER DE COOKIES -->
+  <div class="cookie-banner" id="cookie-banner">
+    <p>
+      Utilizamos cookies essenciais para garantir o funcionamento deste site. Ao continuar, você concorda com nossa
+      <button class="footer-link-btn" onclick="openPrivacyModal()">Política de Privacidade</button>.
+    </p>
+    <div class="cookie-actions">
+      <button class="btn btn-secondary btn-sm" onclick="setCookieConsent('essenciais')">Recusar opcionais</button>
+      <button class="btn btn-primary btn-sm" onclick="setCookieConsent('aceito')">Aceitar</button>
+    </div>
+  </div>
+
+  <script>
+    const CONFIG_DARCK_IA = {
+      preco: 'R$ 39,90',
+      chavePix: '0bfab267-b27c-433e-9e80-c2e035ca25c2',
+      whatsappNumero: '5522997083326',
+      whatsappExibicao: '(22) 99708-3326'
+    };
+
+    document.getElementById('hero-price').textContent = CONFIG_DARCK_IA.preco;
+    document.getElementById('step-price').textContent = CONFIG_DARCK_IA.preco;
+    document.getElementById('cta-price').textContent = CONFIG_DARCK_IA.preco;
+    document.getElementById('modal-price').textContent = CONFIG_DARCK_IA.preco;
+    document.getElementById('pix-key-text').textContent = CONFIG_DARCK_IA.chavePix;
+    document.getElementById('footer-wa').textContent = CONFIG_DARCK_IA.whatsappExibicao;
+
+    // Cookies
+    if (!localStorage.getItem('darck_ia_cookie_consent')) {
+      document.getElementById('cookie-banner').classList.add('show');
+    }
+
+    function setCookieConsent(value) {
+      localStorage.setItem('darck_ia_cookie_consent', value);
+      document.getElementById('cookie-banner').classList.remove('show');
+    }
+
+    function openCookieSettings() {
+      document.getElementById('cookie-banner').classList.add('show');
+    }
+
+    // Modal Pix
+    function openModal() {
+      goToStep1();
+      document.getElementById('pix-modal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('pix-modal').classList.remove('open');
+    }
+
+    // Modal Privacidade
+    function openPrivacyModal() {
+      document.getElementById('privacy-modal').classList.add('open');
+    }
+
+    function closePrivacyModal() {
+      document.getElementById('privacy-modal').classList.remove('open');
+    }
+
+    function handleBackdropClick(e, modalId) {
+      if (e.target.id === modalId) {
+        document.getElementById(modalId).classList.remove('open');
+      }
+    }
+
+    function goToStep1() {
+      document.getElementById('modal-step-1').style.display = 'block';
+      document.getElementById('modal-step-2').style.display = 'none';
+    }
+
+    function goToStep2() {
+      document.getElementById('modal-step-1').style.display = 'none';
+      document.getElementById('modal-step-2').style.display = 'block';
+    }
+
+    function copyPix() {
+      const btn = document.getElementById('copy-pix-btn');
+      navigator.clipboard.writeText(CONFIG_DARCK_IA.chavePix).then(() => {
+        btn.textContent = 'Copiado!';
+        setTimeout(() => { btn.textContent = 'Copiar Pix'; }, 2200);
+      });
+    }
+
+    function copySamplePrompt() {
+      const text = document.getElementById('sample-prompt').textContent;
+      const btn = document.getElementById('copy-prompt-btn');
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = 'Pedido copiado!';
+        setTimeout(() => { btn.textContent = 'Copiar pedido'; }, 2200);
+      });
+    }
+
+    function openWhatsApp() {
+      const msg = encodeURIComponent(
+        'Olá! Acabei de fazer o pagamento do e-book Darck IA (R$ 39,90) via Pix. Segue meu comprovante para liberar o acesso.'
+      );
+      window.open('https://wa.me/' + CONFIG_DARCK_IA.whatsappNumero + '?text=' + msg, '_blank');
+    }
+  </script>
+</body>
+</html>
